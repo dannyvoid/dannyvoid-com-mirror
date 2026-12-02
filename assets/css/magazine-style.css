@@ -842,21 +842,43 @@ img {
   white-space: nowrap;
 }
 
-/* Recent tab: one card, a horizontal strip of tiles (newest first) */
+/* List tabs (Recent, On Repeat, Shelf): one card, a horizontal strip of tiles */
 .now-playing-card.recent-list {
   padding: 2rem 3rem;
 }
 
-.recent-items {
+/* Fills the card and centers the strip when the panel is locked to a taller card */
+.recent-body {
   position: relative;
   z-index: 1;
   flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.recent-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gray-600);
+}
+
+.recent-caption[hidden] {
+  display: none;
+}
+
+.recent-items {
   min-width: 0;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 8.5rem;
-  /* Center the strip when the panel is locked to a taller card's height */
-  align-content: center;
   gap: 1.75rem;
   margin: 0;
   padding: 0 0 0.35rem;
@@ -906,6 +928,22 @@ a.recent-item-link:hover .recent-item-art {
 
 .recent-item-art.is-missing img {
   display: none;
+}
+
+/* Shelf: reading progress along the bottom of the cover */
+.recent-item-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.recent-item-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
 }
 
 .recent-item-name,
@@ -2886,8 +2924,24 @@ html.is-narrow-layout .now-playing-track {
     font-size: 0.75rem;
   }
 
+  /* One row that scrolls sideways instead of wrapping; the baseline moves to an
+     inset shadow because overflow would clip the tabs' overlapping underline */
   .now-playing-tabs {
     gap: 0 1.25rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: none;
+    box-shadow: inset 0 calc(-1 * var(--border-weight)) 0 var(--color-gray-200);
+  }
+
+  .now-playing-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .now-playing-tabs .now-playing-tab {
+    flex: none;
+    margin-bottom: 0;
   }
 
   .now-playing-card.recent-list {
