@@ -874,18 +874,107 @@ img {
   display: none;
 }
 
+/* Positions the arrow buttons against the strip */
+.recent-strip {
+  position: relative;
+  min-width: 0;
+}
+
+/* Scrolls sideways without a visible bar; an edge fades when more tiles sit past it */
 .recent-items {
+  --strip-fade: 4rem;
   min-width: 0;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 8.5rem;
   gap: 1.75rem;
   margin: 0;
-  padding: 0 0 0.35rem;
+  padding: 0;
   list-style: none;
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-gray-300) transparent;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.recent-items::-webkit-scrollbar {
+  display: none;
+}
+
+.recent-items.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--strip-fade)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--strip-fade)), transparent);
+}
+
+.recent-items.can-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--strip-fade));
+  mask-image: linear-gradient(to right, transparent, #000 var(--strip-fade));
+}
+
+.recent-items.can-scroll-left.can-scroll-right {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--strip-fade),
+    #000 calc(100% - var(--strip-fade)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--strip-fade),
+    #000 calc(100% - var(--strip-fade)),
+    transparent
+  );
+}
+
+/* Arrow buttons sit in the card's side padding, level with the covers.
+   Mouse/trackpad only; touch screens swipe. */
+.recent-nav {
+  position: absolute;
+  top: 22px;
+  z-index: 2;
+  display: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  color: var(--color-white);
+  background: var(--color-black);
+  border: var(--border-weight) solid var(--color-gray-300);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.recent-nav:hover,
+.recent-nav:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.recent-nav-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.recent-nav--prev .recent-nav-icon {
+  transform: scaleX(-1);
+}
+
+.recent-nav--prev {
+  left: -2.4rem;
+}
+
+.recent-nav--next {
+  right: -2.4rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recent-nav:not([hidden]) {
+    display: inline-flex;
+  }
 }
 
 .recent-item {
@@ -2946,6 +3035,21 @@ html.is-narrow-layout .now-playing-track {
 
   .now-playing-card.recent-list {
     padding: 2rem;
+  }
+
+  /* Narrower side padding: smaller arrows (only shown with a mouse) */
+  .recent-nav {
+    top: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .recent-nav--prev {
+    left: -1.75rem;
+  }
+
+  .recent-nav--next {
+    right: -1.75rem;
   }
 
   .recent-items {
