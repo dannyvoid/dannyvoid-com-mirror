@@ -766,6 +766,109 @@ img {
   font-family: var(--font-mono);
 }
 
+.widget-section[hidden] {
+  display: none;
+}
+
+/* Source tabs (Music / Watching / Reading) - one panel, re-rendered per tab */
+.now-playing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-bottom: 1rem;
+  border-bottom: var(--border-weight) solid var(--color-gray-200);
+}
+
+.now-playing-tabs[hidden],
+.now-playing-tab[hidden] {
+  display: none;
+}
+
+.now-playing-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 calc(-1 * var(--border-weight));
+  padding: 0.5rem 0 0.65rem;
+  background: none;
+  border: none;
+  border-bottom: var(--border-weight) solid transparent;
+  color: var(--color-gray-500);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.now-playing-tab:hover {
+  color: var(--color-white);
+}
+
+.now-playing-tab.is-selected {
+  color: var(--color-white);
+  border-bottom-color: var(--color-white);
+}
+
+.now-playing-tab:focus-visible {
+  outline: var(--border-weight) solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Live dot only on tabs whose source is playing right now */
+.now-playing-tab-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.now-playing-tab.is-live .now-playing-tab-dot {
+  display: block;
+  animation: now-playing-tab-pulse 1.6s ease-in-out infinite;
+}
+
+.now-playing-tab-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes now-playing-tab-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-playing-tab.is-live .now-playing-tab-dot {
+    animation: none;
+  }
+}
+
+/* Panel min-height is locked by tabs.js; the card stretches to fill it */
+.now-playing-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.now-playing-panel > .now-playing-card {
+  flex: 1 0 auto;
+}
+
 .now-playing-loading {
   font-family: var(--font-mono);
   font-size: 1rem;
@@ -2671,6 +2774,13 @@ html.is-narrow-layout .now-playing-track {
     flex-direction: column;
     align-items: flex-start;
     padding: 2rem;
+    /* Data-source label sits in its own strip above the artwork */
+    padding-top: 3rem;
+  }
+
+  /* Locked tab-panel height: keep shorter cards' content centered, not top-heavy */
+  .now-playing-panel > .now-playing-card {
+    justify-content: center;
   }
 
   .now-playing-content {
@@ -2682,8 +2792,16 @@ html.is-narrow-layout .now-playing-track {
   }
 
   .now-playing-live {
-    top: 2rem;
+    top: 1.1rem;
     right: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .now-playing-tabs {
+    gap: 0 1.25rem;
+  }
+
+  .now-playing-tab {
     font-size: 0.75rem;
   }
 
