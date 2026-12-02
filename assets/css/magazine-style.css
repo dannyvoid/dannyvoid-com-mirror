@@ -842,6 +842,112 @@ img {
   white-space: nowrap;
 }
 
+/* Recent tab: one card, a horizontal strip of tiles (newest first) */
+.now-playing-card.recent-list {
+  padding: 2rem 3rem;
+}
+
+.recent-items {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 8.5rem;
+  /* Center the strip when the panel is locked to a taller card's height */
+  align-content: center;
+  gap: 1.75rem;
+  margin: 0;
+  padding: 0 0 0.35rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+.recent-item {
+  min-width: 0;
+}
+
+.recent-item-link,
+.recent-item-link:hover {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  color: var(--color-white);
+  text-decoration: none;
+  border-bottom: none;
+}
+
+.recent-item-art {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  border: var(--border-weight) solid var(--color-white);
+  background: var(--color-gray-200);
+  transition: border-color 0.2s ease;
+}
+
+a.recent-item-link:hover .recent-item-art {
+  border-color: var(--color-accent);
+}
+
+.recent-item-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recent-item-art.is-missing img {
+  display: none;
+}
+
+.recent-item-name,
+.recent-item-sub,
+.recent-item-meta {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item-name {
+  font-family: var(--font-serif);
+  font-weight: var(--font-serif-weight);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+
+.recent-item-sub {
+  font-family: var(--font-serif);
+  font-weight: var(--font-serif-weight);
+  font-style: italic;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--color-gray-600);
+}
+
+.recent-item-sub[hidden] {
+  display: none;
+}
+
+.recent-item-meta {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--color-gray-500);
+}
+
 /* Panel min-height is locked by tabs.js; the card stretches to fill it */
 .now-playing-panel {
   display: flex;
@@ -2782,6 +2888,15 @@ html.is-narrow-layout .now-playing-track {
 
   .now-playing-tabs {
     gap: 0 1.25rem;
+  }
+
+  .now-playing-card.recent-list {
+    padding: 2rem;
+  }
+
+  .recent-items {
+    grid-auto-columns: 7.5rem;
+    gap: 1.25rem;
   }
 
   .now-playing-tab {
