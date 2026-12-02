@@ -2009,9 +2009,7 @@
           return await res.blob();
         }
 
-        try {
-          return URL.createObjectURL(await blobFromFetch(url));
-        } catch (e) {
+        async function viaProxy() {
           try {
             const proxy =
               'https://wsrv.nl/?url=' +
@@ -2021,6 +2019,34 @@
           } catch (err) {
             return null;
           }
+        }
+
+        // Hosts outside the CSP connect-src (e.g. Spotify's i.scdn.co) would
+        // only log a CSP violation before falling back - go straight to wsrv.
+        if (!canFetchArtDirect(url)) return viaProxy();
+
+        try {
+          return URL.createObjectURL(await blobFromFetch(url));
+        } catch (e) {
+          return viaProxy();
+        }
+      }
+
+      // Mirrors connect-src in data/Caddyfile (plus same-origin, blob:, data:).
+      const ART_DIRECT_FETCH_HOSTS = [
+        'lastfm.freetls.fastly.net',
+        'lastfm-img.freetls.fastly.net',
+        'wsrv.nl'
+      ];
+
+      function canFetchArtDirect(url) {
+        try {
+          const u = new URL(url, window.location.href);
+          if (u.protocol === 'blob:' || u.protocol === 'data:') return true;
+          if (u.origin === window.location.origin) return true;
+          return ART_DIRECT_FETCH_HOSTS.indexOf(u.hostname) !== -1;
+        } catch (e) {
+          return false;
         }
       }
 
