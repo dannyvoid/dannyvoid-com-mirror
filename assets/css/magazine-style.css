@@ -831,7 +831,6 @@ img {
 
 .now-playing-tab.is-live .now-playing-tab-dot {
   display: block;
-  animation: now-playing-tab-pulse 1.6s ease-in-out infinite;
 }
 
 .now-playing-tab-sr {
@@ -841,22 +840,6 @@ img {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-@keyframes now-playing-tab-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .now-playing-tab.is-live .now-playing-tab-dot {
-    animation: none;
-  }
 }
 
 /* Panel min-height is locked by tabs.js; the card stretches to fill it */
