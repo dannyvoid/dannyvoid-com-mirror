@@ -61,7 +61,7 @@
 
   function isNowPlayingCramped() {
     const card = document.querySelector('.now-playing-card:not(.error)');
-    // Only the Last.fm track-grid aside can collide with title/byline.
+    // Only the Last Played track-grid aside can collide with title/byline.
     // Spotify keeps plays under the progress bar.
     const aside = card && card.querySelector('.now-playing-track .now-playing-aside');
     if (!card || !aside) return false;
@@ -2033,11 +2033,7 @@
       }
 
       // Mirrors connect-src in data/Caddyfile (plus same-origin, blob:, data:).
-      const ART_DIRECT_FETCH_HOSTS = [
-        'lastfm.freetls.fastly.net',
-        'lastfm-img.freetls.fastly.net',
-        'wsrv.nl'
-      ];
+      const ART_DIRECT_FETCH_HOSTS = ['wsrv.nl'];
 
       function canFetchArtDirect(url) {
         try {

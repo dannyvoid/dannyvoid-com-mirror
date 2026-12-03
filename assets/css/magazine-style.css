@@ -2681,7 +2681,7 @@ html.is-narrow-layout .main-nav .hire-link {
   margin-left: 0;
 }
 
-/* Hide Last.fm track-grid aside on narrow; Spotify footer aside stays (centered plays). */
+/* Hide the Last Played track-grid aside on narrow; the live footer slot stays (centered plays). */
 html.is-narrow-layout .now-playing-track .now-playing-aside,
 html.is-narrow-layout .track-album {
   display: none !important;
